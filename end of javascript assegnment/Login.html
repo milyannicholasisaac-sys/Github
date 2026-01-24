@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KGL Groceries Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>KGL Groceries</h2>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+
+    <button id="loginBtn">Login</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="login.js"></script>
+
+   <script>
+    let loginBtn = document.querySelector("#loginBtn");
+    let usernameElement = document.querySelector("#username");
+    let passwordElement = document.querySelector("#password");
+
+    loginBtn.addEventListener("click",()=>{
+      let username = usernameElement.value;
+      let password = passwordElement.value;
+
+      if(!username || !password) {
+        alert("Please enter both username and password.");
+        return;
+      }
+
+        let usernames = ["admin", "Agent", "Manager"];
+        let storedPasswords = "Milyan0762894659"
+
+        if (usernames.includes(username) && password === storedPasswords) {
+          alert("Login successful!");
+
+          let userDetails = {
+            username,
+            firstName: "Milyan",
+            lastName: "Isaac",
+            role: username
+          };
+          localStorage.setItem("userDetails", JSON.stringify(userDetails));
+          window.location.href = "Dashboard.html";
+         } else {
+            alert("Login failed");
+          }
+      
+        }
+    );
+   </script>
+</body>
+</html>

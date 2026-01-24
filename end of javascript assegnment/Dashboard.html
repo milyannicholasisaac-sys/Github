@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  </style>
+   </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class = "user-info">
+      <span>Logged in as: <strong id="fullName">Milyan Isaac</strong></span>
+      <span class="role-badge" id="userRole">sales Agent</span>
+    </div>
+    <a href="Login.html" class="logout-btn">Logout</a>
+  </nav>
+  <div class="container">
+    <header>
+      <h1>KGL GROCERIES Dashboard</h1>
+      <p style = "color : grey;">Sales overview - january 2026</p>
+
+  <script src="dashboard.js"></script>
+
+  <script>
+    // Fetch user details from localStorage
+    let userDetails = JSON.parse(localStorage.getItem("userDetails"));
+
+    // Update the dashboard with user details
+    if (userDetails) {
+      document.getElementById("fullName").textContent = `${userDetails.firstName} ${userDetails.lastName}`;
+      document.getElementById("userRole").textContent = userDetails.role;
+    } else {
+      // If no user details found, redirect to login page
+      window.location.href = "Login.html";
+    }
+  </script>
+</body>
+</html>
+
